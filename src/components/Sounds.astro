@@ -1,19 +1,26 @@
 ---
-import demos from '../data/vonar-demos.json';
-
-// Categories in the order of Vonar's preset menu; only those with a demo get a filter button.
-const order = ['Bass', 'Lead', 'Guitar', 'Pluck', 'Keys', 'Bell', 'Pad', 'Strings', 'Brass', 'Woodwind', 'Arp', 'Drums', 'FX'];
+interface Props {
+  demos: { name: string; category: string; src: string }[];
+  /** Categories in the order of the plugin's own list; only those with a demo get a filter button. */
+  order: string[];
+  heading: string;
+  headingMuted: string;
+  filterBy: string;
+  note: string;
+  id?: string;
+}
+const { demos, order, heading, headingMuted, filterBy, note, id = 'sounds' } = Astro.props;
 const categories = order.filter((c) => demos.some((d) => d.category === c));
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
 
-<section id="sounds" class="sounds wrap section" aria-labelledby="sounds-title">
+<section id={id} class="sounds wrap section" aria-labelledby={`${id}-title`} data-player>
   <div class="head">
     <p class="eyebrow">Listen</p>
-    <h2 id="sounds-title" class="display">Hear it<span class="muted">before you install it.</span></h2>
+    <h2 id={`${id}-title`} class="display">{heading}<span class="muted">{headingMuted}</span></h2>
   </div>
 
-  <div class="filters" role="group" aria-label="Filter by category">
+  <div class="filters" role="group" aria-label={filterBy}>
     <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
     {
       categories.map((c) => (
@@ -61,7 +68,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       ))
     }
   </ul>
-  <p class="note">Short phrases rendered straight from the plugin, no processing added. MP3, 128 kb/s.</p>
+  <p class="note">{note}</p>
 </section>
 
 <script>

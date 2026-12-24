@@ -1,0 +1,202 @@
+{
+  "sounds": 600,
+  "categories": {
+    "808": 90,
+    "Kick": 91,
+    "Snare": 75,
+    "Clap": 45,
+    "Rim": 20,
+    "Snap": 20,
+    "Closed Hat": 60,
+    "Open Hat": 35,
+    "Ride": 20,
+    "Crash": 20,
+    "Shaker": 20,
+    "Tambourine": 15,
+    "Tom": 41,
+    "Perc": 48
+  },
+  "kits": [
+    {
+      "name": "First Floor",
+      "style": "House"
+    },
+    {
+      "name": "Sunday Terrace",
+      "style": "House"
+    },
+    {
+      "name": "Mirror Room",
+      "style": "House"
+    },
+    {
+      "name": "Late Kitchen",
+      "style": "House"
+    },
+    {
+      "name": "Bright Hall",
+      "style": "House"
+    },
+    {
+      "name": "Pressure Hall",
+      "style": "Techno"
+    },
+    {
+      "name": "Night Factory",
+      "style": "Techno"
+    },
+    {
+      "name": "Grey Tunnel",
+      "style": "Techno"
+    },
+    {
+      "name": "Steel Floor",
+      "style": "Techno"
+    },
+    {
+      "name": "Slow Machine",
+      "style": "Techno"
+    },
+    {
+      "name": "Main Stage",
+      "style": "EDM"
+    },
+    {
+      "name": "Laser Night",
+      "style": "EDM"
+    },
+    {
+      "name": "Open Air",
+      "style": "EDM"
+    },
+    {
+      "name": "Slow Giant",
+      "style": "EDM"
+    },
+    {
+      "name": "Jump Line",
+      "style": "EDM"
+    },
+    {
+      "name": "Side Street",
+      "style": "Garage"
+    },
+    {
+      "name": "Upstairs Room",
+      "style": "Garage"
+    },
+    {
+      "name": "Night Taxi",
+      "style": "Garage"
+    },
+    {
+      "name": "Wet Windows",
+      "style": "Garage"
+    },
+    {
+      "name": "Corner Shop",
+      "style": "Garage"
+    },
+    {
+      "name": "Red Earth",
+      "style": "Afro house"
+    },
+    {
+      "name": "Night Market",
+      "style": "Afro house"
+    },
+    {
+      "name": "River Bank",
+      "style": "Afro house"
+    },
+    {
+      "name": "Long Sunset",
+      "style": "Afro house"
+    },
+    {
+      "name": "Wooden Circle",
+      "style": "Afro house"
+    },
+    {
+      "name": "Block Corner",
+      "style": "Hip-hop"
+    },
+    {
+      "name": "Brown Sofa",
+      "style": "Hip-hop"
+    },
+    {
+      "name": "Old Staircase",
+      "style": "Hip-hop"
+    },
+    {
+      "name": "Heavy Coat",
+      "style": "Hip-hop"
+    },
+    {
+      "name": "Summer Block",
+      "style": "Hip-hop"
+    },
+    {
+      "name": "Slow Traffic",
+      "style": "Trap"
+    },
+    {
+      "name": "Cold Room",
+      "style": "Trap"
+    },
+    {
+      "name": "Black Window",
+      "style": "Trap"
+    },
+    {
+      "name": "Heat Wave",
+      "style": "Trap"
+    },
+    {
+      "name": "Glass Lift",
+      "style": "Trap"
+    },
+    {
+      "name": "Wet Street",
+      "style": "Drill"
+    },
+    {
+      "name": "Grey Estate",
+      "style": "Drill"
+    },
+    {
+      "name": "Stairwell",
+      "style": "Drill"
+    },
+    {
+      "name": "Last Bus",
+      "style": "Drill"
+    },
+    {
+      "name": "Iron Gate",
+      "style": "Drill"
+    },
+    {
+      "name": "Rainy Window",
+      "style": "Lo-fi"
+    },
+    {
+      "name": "Tea Time",
+      "style": "Lo-fi"
+    },
+    {
+      "name": "Old Attic",
+      "style": "Lo-fi"
+    },
+    {
+      "name": "Slow Train",
+      "style": "Lo-fi"
+    },
+    {
+      "name": "Broken Cassette",
+      "style": "Lo-fi"
+    }
+  ],
+  "beats": 45
+}

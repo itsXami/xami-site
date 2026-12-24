@@ -1,0 +1,51 @@
+---
+// A slim strip under the header: one piece of news and where to read more.
+interface Props {
+  label: string;
+  text: string;
+  href: string;
+  link: string;
+}
+const { label, text, href, link } = Astro.props;
+---
+
+<aside class="wrap" aria-label="News">
+  <a class="notice" href={href}>
+    <span class="label">{label}</span>
+    <span class="text">{text} <span class="link">{link}</span></span>
+  </a>
+</aside>
+
+<style>
+  .notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 12px;
+    padding: 12px 20px;
+    border-radius: 18px;
+    background: var(--peach);
+    color: #55433a;
+    font-size: 15px;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .label {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--text);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .link {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+</style>

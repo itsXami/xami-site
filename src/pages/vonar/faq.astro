@@ -62,8 +62,7 @@ const issuesUrl = `${vonar.repoUrl}/issues`;
   <section class="card-block">
     <h2 id="fl-presets">Why are the presets not in FL Studio's preset menu?</h2>
     <p>
-      Vonar has its own preset bar at the top of its window: click the preset name to open the menu grouped by
-      category. The plugin gives FL Studio a single “program”, so FL Studio's own preset list stays empty. Your
+      Vonar has its own preset bar at the top of its window: click the preset name to open the {vonar.has11 ? 'list' : 'menu grouped by category'}. The plugin gives FL Studio a single “program”, so FL Studio's own preset list stays empty. Your
       sound, preset name and macro labels are still saved in the project.
     </p>
   </section>
@@ -71,8 +70,8 @@ const issuesUrl = `${vonar.repoUrl}/issues`;
   <section class="card-block">
     <h2 id="user-presets">Where are my own presets saved?</h2>
     <p>
-      Presets you save with <strong>SAVE</strong> are JSON files in <code>%APPDATA%\Vonar\Presets</code>. You can
-      copy them to another computer; afterwards choose <em>Rescan user presets</em> in the preset menu.
+      Presets you save with <strong>{vonar.has11 ? 'Save' : 'SAVE'}</strong> are JSON files in <code>%APPDATA%\Vonar\Presets</code>. You can
+      copy them to another computer; afterwards choose <em>{vonar.has11 ? 'Look for new files' : 'Rescan user presets'}</em> in the preset {vonar.has11 ? 'list' : 'menu'}.
     </p>
   </section>
 

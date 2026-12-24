@@ -1,0 +1,156 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import lfo from '../../assets/vonar-1-1/ui-lfo.png';
+import synth from '../../assets/vonar-1-1/ui-synth.png';
+import { vonar } from '../../data/vonar';
+
+// The text follows docs/releases/v1.1.0.md in the Vonar repo.
+const soon = vonar.coming !== null;
+const features = [
+  { title: 'Drag it onto a knob', text: 'Pull the violet dot beside an LFO onto a knob and it starts to move. An arc shows how far, a running dot shows where it is now.' },
+  { title: 'Six shapes to start from', text: 'Add points, drag them, bend the lines. There is a grid, undo and redo. Once plays the shape one time per note.' },
+  { title: 'Favourites', text: 'Click the star beside a sound. Your favourites have their own list at the top.' },
+  { title: 'Old projects stay the same', text: 'Projects and presets made with 1.0 open in 1.1 and sound the same. Your own presets stay where they are.' },
+];
+---
+
+<Base
+  title="Vonar 1.1 – draw your own LFO · Xami"
+  description="What is new in Vonar 1.1, a free update of the free wavetable synth: hand-drawn LFOs, drag to connect, favourites and a new window."
+  ogImage="/og-vonar-1-1.png"
+  ogImageAlt="Vonar 1.1: the LFO editor with a hand-drawn shape next to the words Vonar 1.1. Draw the movement."
+>
+  <SiteHeader />
+  <main id="main" class="wrap">
+    <header>
+      <p class="eyebrow">{soon ? 'Coming soon' : 'New version'}</p>
+      <h1 class="display">Vonar 1.1.<span class="muted">Draw the movement.</span></h1>
+      <p class="lead">Open an LFO, draw a shape by hand, and drag it onto the knob you want to move. A free update.</p>
+    </header>
+    <div class="frame">
+      <Picture src={lfo} alt="Vonar 1.1 with the LFO editor open: a hand-drawn shape with points and bends on a grid." formats={['avif', 'webp']} fallbackFormat="webp" widths={[600, 900, 1200]} sizes="(max-width: 1200px) calc(100vw - 52px), 1104px" loading="eager" fetchpriority="high" />
+    </div>
+    <h2 class="visually-hidden">What is new</h2>
+    <ul>
+      {features.map((f) => (
+        <li class="card">
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </li>
+      ))}
+    </ul>
+    <section aria-labelledby="window">
+      <h2 id="window" class="display part">A new window.<span class="muted">Black, like hardware.</span></h2>
+      <div class="frame">
+        <Picture src={synth} alt="The Synth page of Vonar 1.1: a black plate with two oscillators, the filter, the envelopes and four macro knobs." formats={['avif', 'webp']} fallbackFormat="webp" widths={[600, 900, 1200]} sizes="(max-width: 1200px) calc(100vw - 52px), 1104px" loading="lazy" />
+      </div>
+      <p class="lead">Three pages: Synth, Mod and Effects. The window remembers its size.</p>
+    </section>
+    <p class="actions">
+      {
+        soon ? (
+          <a class="btn btn--primary" href={vonar.installer.url}>Get Vonar {vonar.version} now</a>
+        ) : (
+          <a class="btn btn--primary" href={vonar.installer.url}>Download Vonar {vonar.version}</a>
+        )
+      }
+    </p>
+    <p class="small">
+      {soon ? '1.1 will be a free update: run its installer over the version you have.' : 'Already have 1.0? Close your DAW and run the installer. It updates the version you have.'}{' '}
+      <a href={vonar.guidePath}>Installation guide</a>
+    </p>
+  </main>
+  <SiteFooter />
+</Base>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 5vw, 44px);
+    padding-top: clamp(24px, 5vw, 48px);
+    padding-bottom: 80px;
+  }
+
+  header,
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  section {
+    gap: 28px;
+  }
+
+  .part {
+    font-size: clamp(34px, 5vw, 56px);
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 620px;
+    color: var(--text-2);
+    font-size: clamp(18px, 2.2vw, 20px);
+  }
+
+  .frame {
+    border-radius: clamp(16px, 3vw, 28px);
+    background: var(--card);
+    padding: clamp(8px, 2vw, 24px);
+  }
+
+  .frame :global(img) {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    border-radius: 22px;
+    background: var(--card);
+    padding: 26px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  li p {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 16px;
+  }
+
+  .actions {
+    margin: 0;
+  }
+
+  .small {
+    margin: -20px 0 0;
+    color: var(--text-3);
+    font-size: 15px;
+  }
+
+  .small a {
+    color: var(--text);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+</style>

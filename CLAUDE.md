@@ -5,7 +5,8 @@ Ten plik wystarcza, żeby nowa sesja mogła pracować nad stroną. Czytaj go prz
 ## Cel
 
 Darmowa strona Xami z darmowymi pluginami i presetami dla producentów muzyki (głównie FL Studio).
-Na start jeden produkt: syntezator **Vonar** (repo `itsXami/vonar`). Później kolejne pluginy,
+Produkty: syntezator **Vonar** (repo `itsXami/vonar`) i syntezator perkusji **Drumchief** (repo `itsXami/drumchief`,
+prywatne do dnia premiery). Później kolejne pluginy,
 paczki presetów (Vital, wbudowane syntezatory FL Studio) i instrumenty dla Decent Samplera.
 
 Zasady z wizji projektu: wszystko za darmo (także po stronie autora), jakość ponad ilość,
@@ -21,7 +22,7 @@ najpierw produkt, potem otoczka.
 | Repo | `itsXami/xami-site` na GitHubie. |
 | Język strony | Angielski. Notatki projektu (`docs/`) po polsku. |
 | Podpis | Tylko pseudonim **Xami**. Nigdzie imienia, nazwiska, wieku, miasta ani prywatnego e-maila. |
-| Wygląd | Makieta **A — Studio (jasna)**: https://claude.ai/artifact/8j3j1wNBnXhnxjFmoQ4czz |
+| Wygląd | Makieta **A — Studio (jasna)**. |
 | Pobieranie | Przycisk prowadzi prosto do pliku z GitHub Releases Vonara. Plików pluginu nie kopiujemy na stronę. |
 | Statystyki | **Wyłączone** (decyzja użytkownika 2026-11-14): na `*.pages.dev` Cloudflare Web Analytics nie ma opcji pomijania odwiedzających z UE, a pomiar w UE bez zgody to szara strefa. Liczbę pobrań pokazują liczniki plików na GitHubie. Przy własnej domenie: patrz „Otwarte”. |
 | Platformy Vonara | Tylko Windows (VST3). Nie obiecuj macOS ani Linuksa. |

@@ -119,8 +119,7 @@ Projekt Cloudflare Pages: `xami-sound` → https://xami-sound.pages.dev. Ustawie
 - [x] Advanced Security w `xami-site` i `vonar` (secret scanning, Dependabot, Private vulnerability reporting).
 - [x] `SECURITY.md` w repo Vonara.
 - [x] Web Analytics — decyzja: wyłączone.
-- [x] 2FA (aplikacja 2FAS) na GitHubie, Cloudflare i Gmailu projektu; passkey w Gmailu i na GitHubie; SMS usunięty
-  z 2FA na GitHubie; pomocniczy e-mail w Google zweryfikowany; kody odzyskiwania offline.
+- [x] Zabezpieczenia kont GitHub, Cloudflare i e-maila projektu.
 - [x] Podglądy PR chronione przez Cloudflare Access (Pages → Settings → Preview access). Produkcja publiczna.
 - [—] Powiadomienia e-mail o wdrożeniach: **użytkownik nie chce** (2026-11-14). Zamiast tego co jakiś czas
   przejrzeć Pages → Deployments (nieznane wdrożenie = `docs/INCIDENT.md`).
@@ -145,7 +144,25 @@ Projekt Cloudflare Pages: `xami-sound` → https://xami-sound.pages.dev. Ustawie
 - 2026-11-14: Etap 4 (6) — Web Analytics włączone (użytkownik), `/legal/` uzupełnione.
 - 2026-11-14: Web Analytics — test w DevTools (działało, liczyło też UE); opcji pomijania UE na `pages.dev` brak → użytkownik wyłączył analitykę, `/legal/` poprawione. Lighthouse dodany do wymaganych jobów `main`.
 - 2026-11-14: użytkownik — Advanced Security w obu repo, `SECURITY.md` w Vonarze.
-- 2026-11-14: użytkownik — 2FA na kontach, ochrona podglądów PR (Cloudflare Access); bez maili o wdrożeniach.
+- 2026-11-14: użytkownik — zabezpieczenia kont, ochrona podglądów PR (Cloudflare Access); bez maili o wdrożeniach.
 - 2026-11-14: linki zewnętrzne sprawdzone; strona 404 bez `canonical`.
 - 2026-11-14: Google Search Console — plik weryfikacyjny na stronie.
 - 2026-11-15: testy – securityheaders.com A+, MDN HTTP Observatory A+ (145/100, 12/12)
+- 2026-12-24: **druga wtyczka i Vonar 1.1 (PR, nieopublikowane, czeka na wybór zakładek)**, patrz niżej.
+
+## Drumchief, Vonar 1.1 i zakładki (2026-12-24)
+
+- Nowe strony: `/drumchief/`, `/vonar/1-1/` (co nowego), `/news/`, `/help/`. Pasek z zapowiedzią na stronie Vonara.
+- **Zakładki, trzy propozycje** (`src/data/nav.ts`, `PUBLIC_NAV=1|2|3 npm run build`): 1 „zakładka na wtyczkę” (domyślna i polecana,
+  strona główna = Vonar), 2 „przełącznik wtyczek i zakładki wybranej”, 3 „Plugins, Sounds, News, Help” z kafelkami na stronie głównej.
+  Po wyborze: usunąć pozostałe warianty razem z `src/pages/[variant].astro` i niepotrzebnymi komponentami.
+- Komponenty `Hero`, `Gallery`, `Steps` (dawniej `HowItWorks`), `Sounds`, `OpenSource`, `DownloadBlock` działają dla każdej wtyczki.
+- Dema Drumchief: 18 kitów (po 2 na styl), każdy ze swoim rytmem; `DRUMS_Render --kits --out=KATALOG`, potem
+  `node scripts/build-drumchief-demos.mjs <repo Drumchief> <KATALOG>` (robi też liczby w `src/data/drumchief-library.json`).
+- Zrzuty: Vonar 1.1 z repo Vonara (`docs/ui-*.png`), Drumchief z `DRUMS_Snapshot`.
+
+**W dniu premiery Vonara 1.1:** w `src/data/vonar.ts` wpisz `sha256` i `sizeLabel` pliku z Release i zmień `version` na `'1.1.0'`. Reszta
+(pobieranie, zrzuty, instrukcja, FAQ, changelog, News) zmieni się sama. Build zatrzyma się, jeśli brakuje sumy.
+
+**W dniu premiery Drumchief:** repo publiczne i Release `v1.0.0`, potem w `src/data/drumchief.ts` `sha256`, `sizeLabel` i `released = true`.
+Dopisz Drumchief w `SECURITY.md` i drugi `Contact` w `public/.well-known/security.txt`.

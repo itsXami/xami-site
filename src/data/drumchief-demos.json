@@ -1,0 +1,92 @@
+[
+  {
+    "name": "First Floor",
+    "category": "House",
+    "src": "/audio/drumchief/first-floor.mp3"
+  },
+  {
+    "name": "Mirror Room",
+    "category": "House",
+    "src": "/audio/drumchief/mirror-room.mp3"
+  },
+  {
+    "name": "Pressure Hall",
+    "category": "Techno",
+    "src": "/audio/drumchief/pressure-hall.mp3"
+  },
+  {
+    "name": "Night Factory",
+    "category": "Techno",
+    "src": "/audio/drumchief/night-factory.mp3"
+  },
+  {
+    "name": "Main Stage",
+    "category": "EDM",
+    "src": "/audio/drumchief/main-stage.mp3"
+  },
+  {
+    "name": "Jump Line",
+    "category": "EDM",
+    "src": "/audio/drumchief/jump-line.mp3"
+  },
+  {
+    "name": "Side Street",
+    "category": "Garage",
+    "src": "/audio/drumchief/side-street.mp3"
+  },
+  {
+    "name": "Night Taxi",
+    "category": "Garage",
+    "src": "/audio/drumchief/night-taxi.mp3"
+  },
+  {
+    "name": "Red Earth",
+    "category": "Afro house",
+    "src": "/audio/drumchief/red-earth.mp3"
+  },
+  {
+    "name": "Long Sunset",
+    "category": "Afro house",
+    "src": "/audio/drumchief/long-sunset.mp3"
+  },
+  {
+    "name": "Block Corner",
+    "category": "Hip-hop",
+    "src": "/audio/drumchief/block-corner.mp3"
+  },
+  {
+    "name": "Summer Block",
+    "category": "Hip-hop",
+    "src": "/audio/drumchief/summer-block.mp3"
+  },
+  {
+    "name": "Slow Traffic",
+    "category": "Trap",
+    "src": "/audio/drumchief/slow-traffic.mp3"
+  },
+  {
+    "name": "Black Window",
+    "category": "Trap",
+    "src": "/audio/drumchief/black-window.mp3"
+  },
+  {
+    "name": "Wet Street",
+    "category": "Drill",
+    "src": "/audio/drumchief/wet-street.mp3"
+  },
+  {
+    "name": "Iron Gate",
+    "category": "Drill",
+    "src": "/audio/drumchief/iron-gate.mp3"
+  },
+  {
+    "name": "Rainy Window",
+    "category": "Lo-fi",
+    "src": "/audio/drumchief/rainy-window.mp3"
+  },
+  {
+    "name": "Old Attic",
+    "category": "Lo-fi",
+    "src": "/audio/drumchief/old-attic.mp3"
+  }
+]

@@ -26,6 +26,8 @@ const releases = await Promise.all(
   }),
 );
 releases.sort((a, b) => byVersion(a.version, b.version));
+// Notes of a version that is prepared but not published yet stay out of the page.
+const published = releases.filter((r) => byVersion(vonar.version, r.version) <= 0);
 ---
 
 <Page
@@ -36,7 +38,14 @@ releases.sort((a, b) => byVersion(a.version, b.version));
   headingMuted="Every version."
 >
   {
-    releases.map((r) => (
+    vonar.coming && (
+      <p>
+        Vonar {vonar.coming} is coming. <a href={vonar.whatsNewPath}>See what is new in it</a>
+      </p>
+    )
+  }
+  {
+    published.map((r) => (
       <section class="card-block" id={`v${r.version}`}>
         <Fragment set:html={r.html} />
         <p>

@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import { vonar } from '../data/vonar';
+import { drumchief } from '../data/drumchief';
 
 const contact = 'xami.sound@gmail.com';
 ---
@@ -12,7 +13,7 @@ const contact = 'xami.sound@gmail.com';
   heading="Privacy and terms."
   headingMuted="In plain words."
 >
-  <p>Last updated: 14 November 2026.</p>
+  <p>Last updated: 24 December 2026.</p>
 
   <section class="card-block" aria-labelledby="privacy">
     <h2 id="privacy">Privacy</h2>
@@ -83,7 +84,19 @@ const contact = 'xami.sound@gmail.com';
         >). The music and sounds you make with it are yours.
       </li>
       <li>
-        The name “Vonar” and its logo are not covered by the licence. Distribute modified versions under a different
+        {
+          drumchief.released ? (
+            <>
+              Drumchief is free software under the same licence (<a href={drumchief.licenseUrl}>LICENSE</a>). The music and
+              sounds you make with it are yours.
+            </>
+          ) : (
+            'Drumchief is not released yet. It will be free software under the same licence.'
+          )
+        }
+      </li>
+      <li>
+        The names “Vonar” and “Drumchief” and their logos are not covered by the licence. Distribute modified versions under a different
         name and logo.
       </li>
       <li>VST is a trademark of Steinberg Media Technologies GmbH.</li>

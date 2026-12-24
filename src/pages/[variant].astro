@@ -1,0 +1,38 @@
+---
+// Pages that exist only in the third proposal of the tabs (src/data/nav.ts): /vonar/ and /sounds/.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import VonarOverview from '../components/VonarOverview.astro';
+import Sounds from '../components/Sounds.astro';
+import vonarDemos from '../data/vonar-demos.json';
+import drumDemos from '../data/drumchief-demos.json';
+import { drumchief } from '../data/drumchief';
+import { layout } from '../data/nav';
+
+export function getStaticPaths() {
+  return layout === '3' ? [{ params: { variant: 'vonar' } }, { params: { variant: 'sounds' } }] : [];
+}
+const sounds = Astro.params.variant === 'sounds';
+---
+
+<Base
+  title={sounds ? 'Sounds – hear Vonar and Drumchief · Xami' : 'Vonar – free wavetable synth for FL Studio (VST3, Windows) · Xami'}
+  description={sounds ? 'Listen to the free synths Vonar and Drumchief before you install them.' : 'Vonar is a free, open-source wavetable synthesizer (VST3) for FL Studio on Windows.'}
+>
+  <SiteHeader />
+  <main id="main">
+    {
+      sounds ? (
+        <>
+          <h1 class="visually-hidden">Sounds</h1>
+          <Sounds id="vonar-sounds" demos={vonarDemos} order={['Bass', 'Lead', 'Guitar', 'Keys', 'Bell', 'Pad', 'Brass', 'Woodwind', 'Arp', 'Drums']} heading="Vonar" headingMuted="Presets." filterBy="Filter by category" note="Rendered straight from the plugin." />
+          <Sounds id="drumchief-sounds" demos={drumDemos} order={drumchief.styles} heading="Drumchief" headingMuted="Kits." filterBy="Filter by style" note="Factory kits with their own beats, rendered straight from the plugin." />
+        </>
+      ) : (
+        <VonarOverview />
+      )
+    }
+  </main>
+  <SiteFooter />
+</Base>

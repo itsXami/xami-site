@@ -4,6 +4,8 @@
       "staticDistDir": "./dist",
       "url": [
         "http://localhost/",
+        "http://localhost/drumchief/",
+        "http://localhost/vonar/1-1/",
         "http://localhost/vonar/getting-started/",
         "http://localhost/vonar/faq/",
         "http://localhost/legal/"

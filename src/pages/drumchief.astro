@@ -1,0 +1,233 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Hero from '../components/Hero.astro';
+import Gallery from '../components/Gallery.astro';
+import Steps from '../components/Steps.astro';
+import Sounds from '../components/Sounds.astro';
+import OpenSource from '../components/OpenSource.astro';
+import DownloadBlock from '../components/DownloadBlock.astro';
+import sound from '../assets/drumchief/ui-sound.png';
+import bass from '../assets/drumchief/ui-808.png';
+import sequencer from '../assets/drumchief/ui-sequencer.png';
+import browse from '../assets/drumchief/ui-browse.png';
+import mix from '../assets/drumchief/ui-mix.png';
+import demos from '../data/drumchief-demos.json';
+import { drumchief } from '../data/drumchief';
+import { vonarPath } from '../data/nav';
+
+const { released, installer } = drumchief;
+const tabs = [
+  { id: 'sound', label: 'Sound', image: sound, alt: 'Drumchief, Sound page: the wave of the kick, a preview of the beat, eight knobs, eight pads and sixteen step keys.', caption: 'Eight pads. Eight knobs that fit the sound you picked.' },
+  { id: 'bass', label: '808', image: bass, alt: 'Drumchief with the 808 chosen: its wave, a keyboard and knobs for Punch, Pitch drop, Decay, Sub, Tone, Distortion, Click and Glide.', caption: 'The 808 plays like a bass, with glide, pitch drop and distortion.' },
+  { id: 'sequencer', label: 'Beat', image: sequencer, alt: 'Drumchief, Sequencer page: eight rows of sixteen steps with accents, repeats and notes for the 808.', caption: 'Sixteen steps, up to four bars, with accents, repeats, chance and swing.' },
+  { id: 'browse', label: 'Browse', image: browse, alt: 'Drumchief, Browse page: fourteen categories of sounds with search, styles and favourites.', caption: `${drumchief.soundCount} sounds and ${drumchief.kitCount} kits, with search, styles and favourites.` },
+  { id: 'mix', label: 'Mix', image: mix, alt: 'Drumchief, Mix page: level, pan and sends of all eight pads.', caption: 'Level, pan and effects for every pad, and an output of its own for each.' },
+];
+const steps = [
+  { title: 'Pick a kit', text: `${drumchief.kitCount} kits in ${drumchief.styles.length} styles, from house and techno to trap, drill and lo-fi. Or press the dice and get a new one.` },
+  { title: 'Make it yours', text: 'Tweak changes a sound a little, Random makes a new one. Lock the pads you like. Undo brings everything back.' },
+  { title: 'Put it in your song', text: 'Play it with the sequencer or your keys, or drag a sound as WAV or a beat as MIDI into your project.' },
+];
+---
+
+<Base
+  title="Drumchief – free drum synth for FL Studio (VST3, Windows) · Xami"
+  description={`Drumchief is a free, open-source drum synthesizer (VST3) for Windows: ${drumchief.soundCount} sounds, ${drumchief.kitCount} kits, an 808 and a step sequencer, without samples.`}
+  ogImage="/og-drumchief.png"
+  ogImageAlt="Drumchief, a free drum synth: the plugin window next to the words Drumchief. No samples."
+>
+  <SiteHeader />
+  <main id="main">
+    <Hero
+      eyebrow="Free drum synth"
+      name="Drumchief"
+      tagline="No samples."
+      lead={`Every kick, snare and 808 is made while you play. ${drumchief.soundCount} sounds, ${drumchief.kitCount} kits and a step sequencer for FL Studio and other VST3 hosts on Windows.`}
+      main={released ? { label: 'Download for Windows', href: installer.url } : { label: 'Hear the kits', href: '#sounds' }}
+      second={released ? { label: 'Hear the kits', href: '#sounds' } : { label: 'Look inside', href: '#inside' }}
+    >
+      {
+        released ? (
+          <p>
+            v{drumchief.version} · {drumchief.format} · {drumchief.platform} · {installer.sizeLabel} installer
+          </p>
+        ) : (
+          <p>
+            <strong class="soon">Coming soon</strong> · {drumchief.format} · {drumchief.platform} · free
+          </p>
+        )
+      }
+    </Hero>
+    <Gallery name="Drumchief" tabs={tabs} />
+    <Steps eyebrow="How it works" heading="Pick a kit." headingMuted="Press play." steps={steps} />
+    <Sounds
+      demos={demos}
+      order={drumchief.styles}
+      heading="Hear the kits"
+      headingMuted="with their own beats."
+      filterBy="Filter by style"
+      note="Factory kits playing their factory beats, exported from the plugin. MP3, 128 kb/s."
+    />
+    <OpenSource
+      licenseUrl={released ? drumchief.licenseUrl : undefined}
+      repoUrl={released ? drumchief.repoUrl : undefined}
+      contributingUrl={released ? drumchief.contributingUrl : undefined}
+      share="Share your kits"
+    />
+    <section id="questions" class="wrap questions" aria-labelledby="questions-title">
+      <h2 id="questions-title" class="display">Questions.<span class="muted">Short answers.</span></h2>
+      <div class="list">
+        <details>
+          <summary>Does it really use no samples?</summary>
+          <p>Yes. Every hit is calculated in real time from sine waves, noise and filters. There are no audio files in the plugin.</p>
+        </details>
+        <details>
+          <summary>Can I use it with the FL Studio step sequencer?</summary>
+          <p>
+            Yes. Switch on <strong>Solo pad</strong> and one channel plays the pad you chose. In the piano roll the pads
+            are on C3 to F#3, and the 808 plays from C4 up.
+          </p>
+        </details>
+        <details>
+          <summary>Can each pad go to its own mixer track?</summary>
+          <p>Yes. There is one main output and one more for each of the eight pads.</p>
+        </details>
+        <details>
+          <summary>Does it work on a Mac?</summary>
+          <p>No. It is a 64-bit (x64) {drumchief.format} plugin for {drumchief.platform}.</p>
+        </details>
+        <details>
+          <summary>Can I use the sounds in music I sell?</summary>
+          <p>Yes. The sounds and music you make with Drumchief are yours.</p>
+        </details>
+        {
+          !released && (
+            <details>
+              <summary>When is it coming?</summary>
+              <p>When it is ready and tested. There is no date yet; it will be announced under <a href="/news/">News</a>.</p>
+            </details>
+          )
+        }
+      </div>
+    </section>
+    {
+      released ? (
+        <>
+          <section id="install" class="wrap questions" aria-labelledby="install-title">
+            <h2 id="install-title" class="display">Install it.<span class="muted">Four steps.</span></h2>
+            <ol class="install">
+              <li>Close FL Studio and run <strong>{installer.fileName}</strong>.</li>
+              <li>If Windows shows a blue window, click <strong>More info</strong>, then <strong>Run anyway</strong>. The installer is not signed with a paid certificate.</li>
+              <li>In FL Studio open <strong>Options → Manage plugins</strong> and click <strong>Find installed plugins</strong>.</li>
+              <li>In the <strong>Channel Rack</strong> click <strong>+</strong> and choose <strong>Drumchief</strong>.</li>
+            </ol>
+          </section>
+          <DownloadBlock product={drumchief} guidePath="#install" />
+        </>
+      ) : (
+        <section class="wrap end" aria-labelledby="end-title">
+          <div class="block">
+            <h2 id="end-title">Drumchief is coming.</h2>
+            <p>It will be free, like Vonar. Until then, make something with the synth.</p>
+            <a class="btn btn--accent" href={vonarPath}>Get Vonar</a>
+          </div>
+        </section>
+      )
+    }
+  </main>
+  <SiteFooter />
+</Base>
+
+<style>
+  .soon {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--peach);
+    color: #7a3214;
+    font-weight: 600;
+  }
+
+  .questions {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .list {
+    display: grid;
+    gap: 10px;
+    max-width: 840px;
+  }
+
+  details {
+    border-radius: 18px;
+    background: var(--card);
+    padding: 4px 22px;
+  }
+
+  summary {
+    padding: 16px 0;
+    font-weight: 600;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  details p,
+  .install li {
+    color: var(--text-2);
+    font-size: 17px;
+  }
+
+  details p {
+    margin: 0 0 18px;
+  }
+
+  .install {
+    max-width: 840px;
+    margin: 0;
+    padding-left: 22px;
+  }
+
+  .install li + li {
+    margin-top: 10px;
+  }
+
+  .end {
+    padding-top: 32px;
+    padding-bottom: 80px;
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    border-radius: clamp(20px, 4vw, 32px);
+    background: var(--text);
+    color: #fff;
+    padding: clamp(28px, 6vw, 80px);
+  }
+
+  .block h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+  .block p {
+    margin: 0;
+    color: #b3b3b3;
+    font-size: 18px;
+  }
+
+  .block :focus-visible {
+    outline-color: #fff;
+  }
+</style>

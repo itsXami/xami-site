@@ -1,0 +1,88 @@
+---
+import Hero from './Hero.astro';
+import Notice from './Notice.astro';
+import Wave from './Wave.astro';
+import Gallery from './Gallery.astro';
+import PresetMarquee from './PresetMarquee.astro';
+import Steps from './Steps.astro';
+import Sounds from './Sounds.astro';
+import OpenSource from './OpenSource.astro';
+import DownloadBlock from './DownloadBlock.astro';
+import synth from '../assets/vonar/ui-synth.png';
+import modulation from '../assets/vonar/ui-modulation.png';
+import effects from '../assets/vonar/ui-effects.png';
+import presetsShot from '../assets/vonar/ui-presets.png';
+import synth11 from '../assets/vonar-1-1/ui-synth.png';
+import lfo11 from '../assets/vonar-1-1/ui-lfo.png';
+import modulation11 from '../assets/vonar-1-1/ui-modulation.png';
+import effects11 from '../assets/vonar-1-1/ui-effects.png';
+import demos from '../data/vonar-demos.json';
+import { vonar, vonarPresets } from '../data/vonar';
+
+// Categories in the order of Vonar's preset menu.
+const order = ['Bass', 'Lead', 'Guitar', 'Pluck', 'Keys', 'Bell', 'Pad', 'Strings', 'Brass', 'Woodwind', 'Arp', 'Drums', 'FX'];
+const categoryCount = order.filter((c) => vonarPresets.some((p) => p.category === c)).length;
+
+const tabs = vonar.has11
+  ? [
+      { id: 'synth', label: 'Synth', image: synth11, alt: 'Vonar, Synth page: two oscillators with their waves, the filter with its curve, envelopes, LFOs, voice and arpeggiator.', caption: 'Oscillators, filter and envelopes on one page, each with a live graph.' },
+      { id: 'lfo', label: 'LFO', image: lfo11, alt: 'Vonar with the LFO editor open: a hand-drawn shape with points and bends on a grid.', caption: 'Draw the movement by hand, then drag it onto a knob.' },
+      { id: 'modulation', label: 'Mod', image: modulation11, alt: 'Vonar, Mod page: two LFOs, the Mod envelope and a 12-slot modulation matrix.', caption: 'Two LFOs, a Mod envelope and a 12-slot modulation matrix.' },
+      { id: 'effects', label: 'Effects', image: effects11, alt: 'Vonar, Effects page: the graph of the chosen effect above all ten effects.', caption: `${vonar.effectCount} effects in any order. Drag to reorder, shape EQ, filter, reverb and compressor right on the graphs.` },
+    ]
+  : [
+      { id: 'synth', label: 'Synth', image: synth, alt: 'Vonar SYNTH tab: two wavetable oscillators, the filter with its curve, envelopes, LFOs, voice and arpeggiator.', caption: 'Oscillators, filter and envelopes on one screen, each with a live graph.' },
+      { id: 'modulation', label: 'Modulation', image: modulation, alt: 'Vonar MODULATION tab: two LFOs, the mod envelope and a 12-slot modulation matrix.', caption: 'Two LFOs, a mod envelope and a 12-slot modulation matrix.' },
+      { id: 'effects', label: 'Effects', image: effects, alt: 'Vonar EFFECTS tab: the list of ten effects on the left and a panel with a live graph for each effect.', caption: `${vonar.effectCount} effects in any order. Drag to reorder, shape EQ, filter, reverb and compressor right on the graphs.` },
+      { id: 'presets', label: 'Presets', image: presetsShot, alt: 'Vonar with the preset menu open: categories from Bass to FX, with the preset bar, filters and four macro knobs.', caption: `${vonar.presetCount} presets with category, mood and tag filters. Every preset has ${vonar.macroCount} labelled macros.` },
+    ];
+
+const steps = [
+  { title: 'Pick a preset', text: `${vonar.presetCount} sounds in ${categoryCount} categories, from bass and leads to keys, pads and drums.` },
+  { title: 'Turn four macros', text: 'Every preset has four labelled knobs that change its character.' },
+  {
+    title: 'Go deeper when you want',
+    text: `${vonar.has11 ? 'LFOs you draw by hand, ' : ''}${vonar.warpModeCount} warp modes, a plucked-string oscillator and a ${vonar.effectCount}-effect rack.`,
+  },
+];
+---
+
+{
+  vonar.coming ? (
+    <Notice label="Soon" text="Vonar 1.1: draw your own LFO." href={vonar.whatsNewPath} link="See what is coming" />
+  ) : (
+    <Notice label="New" text="Vonar 1.1: draw your own LFO." href={vonar.whatsNewPath} link="See what is new" />
+  )
+}
+<Hero
+  eyebrow="Free wavetable synth"
+  name="Vonar"
+  tagline="Sound first."
+  lead={`A wavetable synthesizer for FL Studio and other VST3 hosts on Windows. ${vonar.presetCount} presets, ${vonar.effectCount} effects, no cost.`}
+  main={{ label: 'Download for Windows', href: vonar.installer.url }}
+  second={{ label: 'Hear the presets', href: '#sounds' }}
+>
+  <p>
+    <a href={vonar.changelogPath}>v{vonar.version}</a> · {vonar.format} · {vonar.platform} · {vonar.installer.sizeLabel} installer
+  </p>
+  <p>Windows may show a SmartScreen warning — that is expected. <a href={vonar.guidePath}>Installation guide</a></p>
+</Hero>
+<Wave />
+<Gallery name="Vonar" tabs={tabs} />
+<PresetMarquee />
+<Steps eyebrow="How it works" heading="Start with a sound." headingMuted="Not a manual." steps={steps} />
+<Sounds
+  demos={demos}
+  order={order}
+  heading="Hear it"
+  headingMuted="before you install it."
+  filterBy="Filter by category"
+  note="Short phrases rendered straight from the plugin, no processing added. MP3, 128 kb/s."
+/>
+<OpenSource
+  licenseUrl={vonar.licenseUrl}
+  repoUrl={vonar.repoUrl}
+  contributingUrl={vonar.contributingUrl}
+  share="Share your presets"
+/>
+<DownloadBlock product={vonar} guidePath={vonar.guidePath} />

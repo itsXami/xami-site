@@ -1,25 +1,27 @@
 ---
-import { vonar } from '../data/vonar';
+// The top of a plugin's page. The slot holds the small print under the buttons.
+interface Props {
+  eyebrow: string;
+  name: string;
+  tagline: string;
+  lead: string;
+  main: { label: string; href: string };
+  second?: { label: string; href: string };
+}
+const { eyebrow, name, tagline, lead, main, second } = Astro.props;
 ---
 
 <section class="hero wrap" aria-labelledby="hero-title">
-  <p class="eyebrow rise">Free wavetable synth</p>
-  <h1 id="hero-title" class="hero-title rise d1">
-    Vonar.<span class="muted">Sound first.</span>
+  <p class="eyebrow rise">{eyebrow}</p>
+  <h1 id="hero-title" class:list={['hero-title', 'rise', 'd1', { long: name.length > 7 }]}>
+    {name}.<span class="muted">{tagline}</span>
   </h1>
-  <p class="lead rise d2">
-    {`A wavetable synthesizer for FL Studio and other VST3 hosts on Windows. ${vonar.presetCount} presets, ${vonar.effectCount} effects, no cost.`}
-  </p>
+  <p class="lead rise d2">{lead}</p>
   <div class="actions rise d3">
-    <a class="btn btn--primary" href={vonar.installer.url}>Download for Windows</a>
-    <a class="btn btn--secondary" href="#sounds">Hear the presets</a>
+    <a class="btn btn--primary" href={main.href}>{main.label}</a>
+    {second && <a class="btn btn--secondary" href={second.href}>{second.label}</a>}
   </div>
-  <p class="meta rise d3">
-    <a href={vonar.changelogPath}>v{vonar.version}</a> · {vonar.format} · {vonar.platform} · {vonar.installer.sizeLabel} installer
-  </p>
-  <p class="hint rise d3">
-    Windows may show a SmartScreen warning — that is expected. <a href={vonar.guidePath}>Installation guide</a>
-  </p>
+  <div class="small rise d3"><slot /></div>
 </section>
 
 <style>
@@ -42,6 +44,10 @@ import { vonar } from '../data/vonar';
     letter-spacing: -0.05em;
   }
 
+  .hero-title.long {
+    font-size: clamp(52px, 9vw, 128px);
+  }
+
   .hero-title .muted {
     display: block;
     color: var(--heading-muted);
@@ -62,24 +68,17 @@ import { vonar } from '../data/vonar';
     margin-top: 8px;
   }
 
-  .meta {
-    margin: 0;
+  .small :global(p) {
+    margin: 0 0 12px;
     font-size: 14px;
     color: var(--text-3);
   }
 
-  .hint {
-    margin: -12px 0 0;
-    font-size: 14px;
-    color: var(--text-3);
+  .small :global(p:last-child) {
+    margin-bottom: 0;
   }
 
-  .meta a {
-    color: inherit;
-    text-underline-offset: 3px;
-  }
-
-  .hint a {
+  .small :global(a) {
     color: var(--text);
     font-weight: 600;
     text-underline-offset: 3px;

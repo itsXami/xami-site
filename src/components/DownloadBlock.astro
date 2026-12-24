@@ -1,20 +1,33 @@
 ---
-import { vonar } from '../data/vonar';
-const { installer } = vonar;
+interface Props {
+  product: {
+    name: string;
+    version: string;
+    platform: string;
+    format: string;
+    repoUrl: string;
+    licenseUrl: string;
+    releaseUrl: string;
+    installer: { fileName: string; url: string; sha256: string; sizeLabel: string };
+  };
+  guidePath: string;
+}
+const { product, guidePath } = Astro.props;
+const { installer } = product;
 ---
 
 <section id="download" class="wrap download-section" aria-labelledby="download-title">
   <div class="block">
     <div class="top">
       <div class="intro">
-        <h2 id="download-title">Download Vonar.</h2>
-        <p class="sub">Free for {vonar.platform} · {vonar.format} · v{vonar.version}</p>
+        <h2 id="download-title">Download {product.name}.</h2>
+        <p class="sub">Free for {product.platform} · {product.format} · v{product.version}</p>
       </div>
       <div class="buttons">
         <a class="btn btn--accent get" href={installer.url}>
           Get the installer<span class="visually-hidden"> ({installer.fileName}, {installer.sizeLabel})</span>
         </a>
-        <a class="btn guide" href={vonar.guidePath}>Installation guide</a>
+        <a class="btn guide" href={guidePath}>Installation guide</a>
       </div>
     </div>
 
@@ -35,14 +48,14 @@ const { installer } = vonar;
     </p>
     <p class="note">
       The installer is not code-signed, so Windows may show a SmartScreen warning. Choose “More info” → “Run anyway”.{' '}
-      <a href={vonar.guidePath}>Step-by-step installation guide</a>
+      <a href={guidePath}>Step-by-step installation guide</a>
     </p>
     <p class="note">
       Official downloads are only available from this site and the GitHub repository. Any other site is unofficial.
     </p>
     <p class="note">
-      Source code: <a href={vonar.repoUrl}>github.com/itsXami/vonar</a> (<a href={vonar.licenseUrl}>AGPLv3</a>) ·{' '}
-      <a href={vonar.releaseUrl}>Release notes for v{vonar.version}</a>
+      Source code: <a href={product.repoUrl}>{product.repoUrl.replace('https://', '')}</a> (<a href={product.licenseUrl}>AGPLv3</a>) ·{' '}
+      <a href={product.releaseUrl}>Release notes for v{product.version}</a>
     </p>
   </div>
 </section>
