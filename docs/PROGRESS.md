@@ -170,3 +170,4 @@ Projekt Cloudflare Pages: `xami-sound` → https://xami-sound.pages.dev. Ustawie
 Dopisz Drumchief w `SECURITY.md` i drugi `Contact` w `public/.well-known/security.txt`.
 
 - 2026-12-25: nowe zrzuty Drumchief (klawisz Seq ON/OFF zamiast Play). Dalej tylko podgląd, na żywej stronie nic się nie zmieniło.
+- 2026-12-25: zrzuty i opis Vonara 1.1 z wyłącznikiem LFO (On/Off). Tylko podgląd, na żywej stronie nic się nie zmieniło.
