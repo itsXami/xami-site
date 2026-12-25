@@ -3,65 +3,16 @@ import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import VonarOverview from '../components/VonarOverview.astro';
-import ProductTiles from '../components/ProductTiles.astro';
-import NewsList from '../components/NewsList.astro';
 import { vonar } from '../data/vonar';
-import { layout } from '../data/nav';
 ---
 
-{
-  layout === '3' ? (
-    <Base
-      title="Xami – free synth plugins for FL Studio (VST3, Windows)"
-      description="Free, open-source instruments for music producers: Vonar, a wavetable synth, and Drumchief, a drum synth. VST3 for Windows."
-    >
-      <SiteHeader />
-      <main id="main" class="wrap home">
-        <header>
-          <p class="eyebrow">Free plugins by Xami</p>
-          <h1 class="display">
-            Two synths.<span class="muted">No cost.</span>
-          </h1>
-        </header>
-        <ProductTiles />
-        <section aria-labelledby="news-title">
-          <h2 id="news-title" class="display small">News</h2>
-          <NewsList />
-        </section>
-      </main>
-      <SiteFooter />
-    </Base>
-  ) : (
-    <Base
-      title="Vonar – free wavetable synth for FL Studio (VST3, Windows) · Xami"
-      description={`Vonar is a free, open-source wavetable synthesizer (VST3) for FL Studio on Windows, with ${vonar.presetCount} presets and ${vonar.effectCount} effects.`}
-    >
-      <SiteHeader />
-      <main id="main">
-        <VonarOverview />
-      </main>
-      <SiteFooter />
-    </Base>
-  )
-}
-
-<style>
-  .home {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(28px, 5vw, 48px);
-    padding-top: clamp(20px, 4vw, 40px);
-    padding-bottom: 80px;
-  }
-
-  header {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .small {
-    margin-bottom: 20px;
-    font-size: clamp(30px, 4vw, 44px);
-  }
-</style>
+<Base
+  title="Vonar – free wavetable synth for FL Studio (VST3, Windows) · Xami"
+  description={`Vonar is a free, open-source wavetable synthesizer (VST3) for FL Studio on Windows, with ${vonar.presetCount} presets and ${vonar.effectCount} effects.`}
+>
+  <SiteHeader />
+  <main id="main">
+    <VonarOverview />
+  </main>
+  <SiteFooter />
+</Base>

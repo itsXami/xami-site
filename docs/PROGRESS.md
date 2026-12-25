@@ -148,14 +148,16 @@ Projekt Cloudflare Pages: `xami-sound` → https://xami-sound.pages.dev. Ustawie
 - 2026-11-14: linki zewnętrzne sprawdzone; strona 404 bez `canonical`.
 - 2026-11-14: Google Search Console — plik weryfikacyjny na stronie.
 - 2026-11-15: testy – securityheaders.com A+, MDN HTTP Observatory A+ (145/100, 12/12)
-- 2026-12-24: **druga wtyczka i Vonar 1.1 (PR, nieopublikowane, czeka na wybór zakładek)**, patrz niżej.
+- 2026-12-24: **druga wtyczka i Vonar 1.1 (PR, nieopublikowane)**, patrz niżej.
 
 ## Drumchief, Vonar 1.1 i zakładki (2026-12-24)
 
 - Nowe strony: `/drumchief/`, `/vonar/1-1/` (co nowego), `/news/`, `/help/`. Pasek z zapowiedzią na stronie Vonara.
-- **Zakładki, trzy propozycje** (`src/data/nav.ts`, `PUBLIC_NAV=1|2|3 npm run build`): 1 „zakładka na wtyczkę” (domyślna i polecana,
-  strona główna = Vonar), 2 „przełącznik wtyczek i zakładki wybranej”, 3 „Plugins, Sounds, News, Help” z kafelkami na stronie głównej.
-  Po wyborze: usunąć pozostałe warianty razem z `src/pages/[variant].astro` i niepotrzebnymi komponentami.
+- **Zakładki** (`src/data/nav.ts`): użytkownik wybrał 2026-12-25 wersję 1 „na razie”: Vonar, Drumchief, News, Help; strona główna = Vonar.
+- **Gdy dojdzie trzecia wtyczka:** zakładki z nazwami zastępuje jedna, „Plugins”, a strona główna pokazuje kafelki wszystkich wtyczek. Vonar
+  przenosi się wtedy na `/vonar/`, adresy pozostałych podstron się nie zmieniają. Gotowy kod tego układu (wersja 3) jest w commicie `ef6bed3`:
+  `src/pages/[variant].astro`, `src/components/ProductTiles.astro`, `src/data/nav.ts`.
+- **Nie scalać do `main`** (= nic nie trafia na żywą stronę), dopóki użytkownik wyraźnie nie powie. Zakładki wybrane, zgody na publikację nie ma.
 - Komponenty `Hero`, `Gallery`, `Steps` (dawniej `HowItWorks`), `Sounds`, `OpenSource`, `DownloadBlock` działają dla każdej wtyczki.
 - Dema Drumchief: 18 kitów (po 2 na styl), każdy ze swoim rytmem; `DRUMS_Render --kits --out=KATALOG`, potem
   `node scripts/build-drumchief-demos.mjs <repo Drumchief> <KATALOG>` (robi też liczby w `src/data/drumchief-library.json`).

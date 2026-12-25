@@ -1,22 +1,11 @@
 ---
 import { navigation } from '../data/nav';
 
-const { switcher, tabs, download } = navigation(Astro.url.pathname);
+const { tabs, download } = navigation(Astro.url.pathname);
 ---
 
-<header class:list={['site-header', 'wrap', { 'has-switcher': switcher.length }]}>
+<header class="site-header wrap">
   <a class="logo" href="/" aria-label="xami – home">xami</a>
-  {
-    switcher.length > 0 && (
-      <nav class="switcher" aria-label="Plugins">
-        {switcher.map((p) => (
-          <a href={p.href} aria-current={p.current ? 'true' : undefined}>
-            {p.label}
-          </a>
-        ))}
-      </nav>
-    )
-  }
   <nav class="tabs" aria-label="Main">
     <ul>
       {
@@ -43,12 +32,6 @@ const { switcher, tabs, download } = navigation(Astro.url.pathname);
     gap: 14px 16px;
     padding-top: 20px;
     padding-bottom: 20px;
-  }
-
-  .site-header.has-switcher {
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas: 'logo switcher download' 'tabs tabs tabs';
-    column-gap: 12px;
   }
 
   a {
@@ -114,27 +97,6 @@ const { switcher, tabs, download } = navigation(Astro.url.pathname);
     line-height: 1.4;
   }
 
-  .switcher {
-    grid-area: switcher;
-    display: flex;
-    gap: 14px;
-    align-items: center;
-  }
-
-  .switcher a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--text-3);
-    font-weight: 600;
-    font-size: 15px;
-  }
-
-  .switcher a[aria-current] {
-    color: var(--text);
-    box-shadow: inset 0 -3px 0 var(--accent);
-  }
-
   .download {
     grid-area: download;
     display: inline-flex;
@@ -149,8 +111,7 @@ const { switcher, tabs, download } = navigation(Astro.url.pathname);
   }
 
   @media (hover: hover) {
-    .tabs a:not([aria-current]):hover,
-    .switcher a:not([aria-current]):hover {
+    .tabs a:not([aria-current]):hover {
       color: var(--eyebrow);
     }
   }
@@ -163,26 +124,8 @@ const { switcher, tabs, download } = navigation(Astro.url.pathname);
       padding-bottom: 24px;
     }
 
-    .site-header.has-switcher {
-      grid-template-columns: auto auto 1fr auto;
-      grid-template-areas: 'logo switcher tabs download';
-      column-gap: 28px;
-    }
-
-    .has-switcher .tabs {
-      justify-self: center;
-    }
-
-    .switcher a {
-      font-size: 16px;
-    }
-
     .tabs a {
       padding: 8px 20px;
-    }
-
-    .has-switcher .tabs a {
-      padding: 8px 14px;
     }
 
     .download {

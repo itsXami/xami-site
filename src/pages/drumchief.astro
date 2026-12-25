@@ -15,7 +15,6 @@ import browse from '../assets/drumchief/ui-browse.png';
 import mix from '../assets/drumchief/ui-mix.png';
 import demos from '../data/drumchief-demos.json';
 import { drumchief } from '../data/drumchief';
-import { vonarPath } from '../data/nav';
 
 const { released, installer } = drumchief;
 const tabs = [
@@ -131,7 +130,7 @@ const steps = [
           <div class="block">
             <h2 id="end-title">Drumchief is coming.</h2>
             <p>It will be free, like Vonar. Until then, make something with the synth.</p>
-            <a class="btn btn--accent" href={vonarPath}>Get Vonar</a>
+            <a class="btn btn--accent" href="/">Get Vonar</a>
           </div>
         </section>
       )
