@@ -1,0 +1,79 @@
+---
+import { news } from '../data/news';
+
+const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<ul>
+  {
+    news.map((n) => (
+      <li class="card">
+        <p class="when">
+          {n.soon ? <span class="soon">Coming soon</span> : n.date ? <time datetime={n.date}>{day.format(new Date(n.date))}</time> : <span class="soon">New</span>}
+        </p>
+        <h3>{n.title}</h3>
+        <p>{n.text}</p>
+        <p>
+          <a href={n.href}>{n.link}</a>
+        </p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    border-radius: 22px;
+    background: var(--card);
+    padding: clamp(20px, 3vw, 28px);
+  }
+
+  h3 {
+    margin: 10px 0 6px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(23px, 3vw, 28px);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 17px;
+  }
+
+  p + p {
+    margin-top: 8px;
+  }
+
+  .when {
+    font-size: 14px;
+    color: var(--text-3);
+  }
+
+  .soon {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--peach);
+    color: #7a3214;
+    font-weight: 600;
+  }
+
+  a {
+    display: inline-block;
+    padding: 6px 0;
+    color: var(--text);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+</style>

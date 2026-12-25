@@ -1,31 +1,17 @@
 ---
-import { vonar, vonarPresets } from '../data/vonar';
-
-// Category names straight from the preset files, in the order of the plugin's menu.
-const order = ['Bass', 'Lead', 'Guitar', 'Pluck', 'Keys', 'Bell', 'Pad', 'Strings', 'Brass', 'Woodwind', 'Arp', 'Drums', 'FX'];
-const present = new Set(vonarPresets.map((p) => p.category));
-const categories = order.filter((c) => present.has(c));
-
-const steps = [
-  {
-    title: 'Pick a preset',
-    text: `${vonar.presetCount} sounds in ${categories.length} categories, from bass and leads to keys, pads and drums.`,
-  },
-  {
-    title: 'Turn four macros',
-    text: 'Every preset has four labelled knobs that change its character.',
-  },
-  {
-    title: 'Go deeper when you want',
-    text: `${vonar.warpModeCount} warp modes, a plucked-string oscillator and a ${vonar.effectCount}-effect rack.`,
-  },
-];
+interface Props {
+  eyebrow: string;
+  heading: string;
+  headingMuted: string;
+  steps: { title: string; text: string }[];
+}
+const { eyebrow, heading, headingMuted, steps } = Astro.props;
 ---
 
 <section class="how wrap section" aria-labelledby="how-title">
   <div class="head">
-    <p class="eyebrow">How it works</p>
-    <h2 id="how-title" class="display">Start with a sound.<span class="muted">Not a manual.</span></h2>
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 id="how-title" class="display">{heading}<span class="muted">{headingMuted}</span></h2>
   </div>
   <ol class="steps">
     {
@@ -101,7 +87,7 @@ const steps = [
     letter-spacing: -0.02em;
   }
 
-  p {
+  .step p {
     margin: 4px 0 0;
     color: var(--text-2);
     font-size: 17px;

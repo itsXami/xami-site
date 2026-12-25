@@ -1,46 +1,17 @@
 ---
 import { Picture } from 'astro:assets';
-import synth from '../assets/vonar/ui-synth.png';
-import modulation from '../assets/vonar/ui-modulation.png';
-import effects from '../assets/vonar/ui-effects.png';
-import presetsShot from '../assets/vonar/ui-presets.png';
-import { vonar } from '../data/vonar';
+import type { ImageMetadata } from 'astro';
 
-// Screenshots come from the current Vonar version (docs/ui-*.png or VOLT_Render --snapshot).
-const tabs = [
-  {
-    id: 'synth',
-    label: 'Synth',
-    image: synth,
-    alt: 'Vonar SYNTH tab: two wavetable oscillators, the filter with its curve, envelopes, LFOs, voice and arpeggiator.',
-    caption: 'Oscillators, filter and envelopes on one screen, each with a live graph.',
-  },
-  {
-    id: 'modulation',
-    label: 'Modulation',
-    image: modulation,
-    alt: 'Vonar MODULATION tab: two LFOs, the mod envelope and a 12-slot modulation matrix.',
-    caption: 'Two LFOs, a mod envelope and a 12-slot modulation matrix.',
-  },
-  {
-    id: 'effects',
-    label: 'Effects',
-    image: effects,
-    alt: 'Vonar EFFECTS tab: the list of ten effects on the left and a panel with a live graph for each effect.',
-    caption: `${vonar.effectCount} effects in any order. Drag to reorder, shape EQ, filter, reverb and compressor right on the graphs.`,
-  },
-  {
-    id: 'presets',
-    label: 'Presets',
-    image: presetsShot,
-    alt: 'Vonar with the preset menu open: categories from Bass to FX, with the preset bar, filters and four macro knobs.',
-    caption: `${vonar.presetCount} presets with category, mood and tag filters. Every preset has ${vonar.macroCount} labelled macros.`,
-  },
-];
+// Screenshots always come from the version that the page describes.
+interface Props {
+  name: string;
+  tabs: { id: string; label: string; image: ImageMetadata; alt: string; caption: string }[];
+}
+const { name, tabs } = Astro.props;
 ---
 
-<section class="gallery wrap" aria-label="Screenshots">
-  <div class="tablist" role="tablist" aria-label="Vonar screens">
+<section id="inside" class="gallery wrap" aria-label="Screenshots">
+  <div class="tablist" role="tablist" aria-label={`${name} screens`}>
     {
       tabs.map((t, i) => (
         <button

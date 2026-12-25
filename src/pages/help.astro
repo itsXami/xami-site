@@ -1,0 +1,41 @@
+---
+import Page from '../layouts/Page.astro';
+import { vonar } from '../data/vonar';
+import { drumchief } from '../data/drumchief';
+---
+
+<Page title="Help – installing, questions and bugs · Xami" description="Install Vonar in FL Studio, get past the Windows SmartScreen warning, check your download, and report a bug." eyebrow="Help" heading="Need a hand?" headingMuted="Start here.">
+  <section class="card-block">
+    <h2>Vonar</h2>
+    <ul>
+      <li><a href={vonar.guidePath}>Install it in FL Studio, step by step</a></li>
+      <li><a href={`${vonar.guidePath}#smartscreen`}>Windows says “Windows protected your PC”</a></li>
+      <li><a href={vonar.faqPath}>Questions and short answers</a></li>
+      <li><a href={vonar.changelogPath}>What changed in each version</a></li>
+      <li><a href={vonar.issuesUrl}>Report a bug or share an idea on GitHub</a></li>
+    </ul>
+  </section>
+  <section class="card-block">
+    <h2>Drumchief</h2>
+    {
+      drumchief.released ? (
+        <ul>
+          <li><a href={`${drumchief.path}#install`}>Install it in FL Studio</a></li>
+          <li><a href={`${drumchief.path}#questions`}>Questions and short answers</a></li>
+          <li><a href={drumchief.issuesUrl}>Report a bug or share an idea on GitHub</a></li>
+        </ul>
+      ) : (
+        <p>
+          Not out yet. <a href={`${drumchief.path}#questions`}>What we can tell you already</a>
+        </p>
+      )
+    }
+  </section>
+  <section class="card-block">
+    <h2>Is my download genuine?</h2>
+    <p>
+      Official downloads are only available from this site and the GitHub repositories of Xami. Any other site is
+      unofficial. <a href={`${vonar.faqPath}#sha256`}>Check the SHA-256 of your file</a>
+    </p>
+  </section>
+</Page>

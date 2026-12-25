@@ -1,10 +1,16 @@
 // Demo player: one sound at a time, play/stop, category filter.
 // Audio is fetched only after "play" is pressed (no preload). Nothing is stored on the device.
+let stopOther: (() => void) | null = null;
+
 export function initDemos(): void {
-  const list = document.querySelector<HTMLElement>('[data-demos]');
+  for (const section of Array.from(document.querySelectorAll<HTMLElement>('[data-player]'))) initPlayer(section);
+}
+
+function initPlayer(section: HTMLElement): void {
+  const list = section.querySelector<HTMLElement>('[data-demos]');
   if (!list) return;
-  const status = document.querySelector<HTMLElement>('[data-demo-status]');
-  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.filters [data-filter]'));
+  const status = section.querySelector<HTMLElement>('[data-demo-status]');
+  const filters = Array.from(section.querySelectorAll<HTMLButtonElement>('.filters [data-filter]'));
   const audio = new Audio();
   audio.preload = 'none';
   let current: HTMLButtonElement | null = null;
@@ -33,6 +39,8 @@ export function initDemos(): void {
     const wasCurrent = btn === current;
     stop();
     if (wasCurrent) return;
+    if (stopOther !== stop) stopOther?.();
+    stopOther = stop;
     current = btn;
     audio.src = btn.dataset.src ?? '';
     setPlaying(btn, true);
@@ -52,7 +60,7 @@ export function initDemos(): void {
         if (visible) shown++;
         if (!visible && current && li.contains(current)) stop();
       }
-      if (status) status.textContent = `Showing ${shown} ${shown === 1 ? 'preset' : 'presets'}.`;
+      if (status) status.textContent = `Showing ${shown} ${shown === 1 ? 'sound' : 'sounds'}.`;
     });
   }
 }

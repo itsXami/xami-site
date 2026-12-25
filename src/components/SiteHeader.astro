@@ -1,72 +1,135 @@
 ---
-import { vonar } from '../data/vonar';
+import { navigation } from '../data/nav';
+
+const { tabs, download } = navigation(Astro.url.pathname);
 ---
 
 <header class="site-header wrap">
   <a class="logo" href="/" aria-label="xami – home">xami</a>
-  <nav aria-label="Main">
+  <nav class="tabs" aria-label="Main">
     <ul>
-      <li><a href="/#sounds">Sounds</a></li>
-      <li><a href={vonar.guidePath}>Install guide</a></li>
-      <li><a href="/#free">Open source</a></li>
-      <li><a href={vonar.repoUrl}>GitHub</a></li>
-      <li><a class="nav-download" href="/#download">Download</a></li>
+      {
+        tabs.map((t) => (
+          <li>
+            <a href={t.href} aria-current={t.current ? 'page' : undefined}>
+              {t.label}
+              {t.soon && <span class="soon">Soon</span>}
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </nav>
+  {download && <a class="download" href={download}>Download</a>}
 </header>
 
 <style>
   .site-header {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'logo download' 'tabs tabs';
     align-items: center;
-    justify-content: space-between;
-    gap: 12px 16px;
-    padding-top: 24px;
-    padding-bottom: 24px;
-  }
-
-  .logo {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 24px;
-    letter-spacing: -0.04em;
-    text-decoration: none;
-  }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 15px;
-    font-weight: 500;
+    gap: 14px 16px;
+    padding-top: 20px;
+    padding-bottom: 20px;
   }
 
   a {
     text-decoration: none;
   }
 
-  nav a:not(.nav-download) {
-    display: inline-block;
-    padding: 12px 0;
+  .logo {
+    grid-area: logo;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 24px;
+    letter-spacing: -0.04em;
+  }
+
+  .tabs {
+    grid-area: tabs;
+    justify-self: stretch;
+  }
+
+  ul {
+    display: flex;
+    justify-content: space-between;
+    gap: 2px;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    border-radius: 999px;
+    background: var(--btn-2);
+  }
+
+  .tabs li {
+    flex: 1 1 auto;
+  }
+
+  .tabs a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    color: var(--text-2);
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .tabs a[aria-current] {
+    background: var(--text);
+    color: #fff;
+  }
+
+  .soon {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--peach);
+    color: #7a3214;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .download {
+    grid-area: download;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--text);
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
   }
 
   @media (hover: hover) {
-    nav a:not(.nav-download):hover {
+    .tabs a:not([aria-current]):hover {
       color: var(--eyebrow);
     }
   }
 
-  .nav-download {
-    display: inline-block;
-    background: var(--text);
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 999px;
-    font-weight: 600;
+  @media (min-width: 760px) {
+    .site-header {
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-areas: 'logo tabs download';
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+
+    .tabs a {
+      padding: 8px 20px;
+    }
+
+    .download {
+      justify-self: end;
+    }
   }
 </style>

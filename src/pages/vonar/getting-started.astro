@@ -107,8 +107,9 @@ const { installer, zip } = vonar;
           <h2>Pick a preset</h2>
           <p>
             Use the preset bar at the top of the Vonar window, not FL Studio's preset menu. Click the name to open
-            the menu grouped by category, use the <strong>&lt; &gt;</strong> arrows to step through presets, or
-            filter by category, mood and tag, and search.
+            the {vonar.has11 ? 'list' : 'menu grouped by category'}, use the <strong>&lt; &gt;</strong> arrows to step
+            through presets, or filter by category, mood and tag, and search.
+            {vonar.has11 && ' The star beside a sound adds it to your favourites.'}
           </p>
         </div>
       </li>
@@ -118,7 +119,7 @@ const { installer, zip } = vonar;
         <div class="body">
           <h2>Turn the macros</h2>
           <p>
-            The four <strong>MACROS</strong> knobs at the bottom change the character of each preset. Drag a knob
+            The four <strong>{vonar.has11 ? 'macro' : 'MACROS'}</strong> knobs at the bottom change the character of each preset. Drag a knob
             up or down, hold <strong>Shift</strong> for fine steps, and double-click to reset it. Your sound, preset
             name and macro labels are saved in the FL Studio project.
           </p>
@@ -130,9 +131,9 @@ const { installer, zip } = vonar;
       <h2 id="more-title">Good to know</h2>
       <ul>
         <li>
-          <strong>Your own presets</strong> (saved with <strong>SAVE</strong>) are JSON files in{' '}
+          <strong>Your own presets</strong> (saved with <strong>{vonar.has11 ? 'Save' : 'SAVE'}</strong>) are JSON files in{' '}
           <code>%APPDATA%\Vonar\Presets</code>. After copying presets from another computer, choose{' '}
-          <em>Rescan user presets</em> in the preset menu.
+          <em>{vonar.has11 ? 'Look for new files' : 'Rescan user presets'}</em> in the preset {vonar.has11 ? 'list' : 'menu'}.
         </li>
         <li>
           <strong>Coming from VOLT?</strong> Vonar was called VOLT during development. The installer removes the old{' '}

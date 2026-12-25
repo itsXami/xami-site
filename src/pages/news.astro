@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import NewsList from '../components/NewsList.astro';
+---
+
+<Base title="News – updates and new plugins · Xami" description="What is new and what is coming: Vonar updates and Drumchief, a free drum synth.">
+  <SiteHeader />
+  <main id="main" class="wrap">
+    <header>
+      <p class="eyebrow">News</p>
+      <h1 class="display">What's new.<span class="muted">And what's next.</span></h1>
+    </header>
+    <h2 class="visually-hidden">All news</h2>
+    <NewsList />
+  </main>
+  <SiteFooter />
+</Base>
+
+<style>
+  main {
+    max-width: 840px;
+    padding-top: clamp(32px, 6vw, 56px);
+    padding-bottom: 80px;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+</style>
