@@ -168,3 +168,5 @@ Projekt Cloudflare Pages: `xami-sound` → https://xami-sound.pages.dev. Ustawie
 
 **W dniu premiery Drumchief:** repo publiczne i Release `v1.0.0`, potem w `src/data/drumchief.ts` `sha256`, `sizeLabel` i `released = true`.
 Dopisz Drumchief w `SECURITY.md` i drugi `Contact` w `public/.well-known/security.txt`.
+
+- 2026-12-25: nowe zrzuty Drumchief (klawisz Seq ON/OFF zamiast Play). Dalej tylko podgląd, na żywej stronie nic się nie zmieniło.
